@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity.Data;
 using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
+using ChatServer.Services;
 
 
 
@@ -21,10 +22,16 @@ namespace ChatServer.Controllers
     {
         private readonly AppDbContext _db;
         private readonly IPasswordHasher<User> _hasher;
-        public AuthController(AppDbContext db, IPasswordHasher<User> hasher)
+        private readonly TokenService _token;
+
+        public AuthController(
+            AppDbContext db,
+            IPasswordHasher<User> hasher,
+            TokenService token)
         {
             _db = db;
             _hasher = hasher;
+            _token = token;
         }
 
         // ***************************************************
@@ -70,13 +77,16 @@ namespace ChatServer.Controllers
             {
                 return Unauthorized(new { error = "Wrong User Name!" });
             }
-            
+
             var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, req.Password);
             if (result == PasswordVerificationResult.Failed)
                 return Unauthorized(new { error = "Wrong username or password" });
 
-            return Ok(new { id = user.ID, username = user.Username, displayName = user.DisplayName });
-
+            return Ok(new
+            {
+                token = _token.CreateToken(user),
+                user = new { id = user.ID, username = user.Username, displayName = user.DisplayName },
+            });
         }
     }
 }

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using ChatServer.Data;
 using Microsoft.AspNetCore.Identity;
 using ChatServer.Models;
+using ChatServer.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddSingleton<TokenService>();
 
 var app = builder.Build();
 
