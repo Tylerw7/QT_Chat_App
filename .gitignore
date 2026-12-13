@@ -1,0 +1,58 @@
+# ===== macOS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ===== Editors / IDEs =====
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# ===== .NET server =====
+# Build output
+bin/
+obj/
+# Rider / Visual Studio user files
+*.user
+*.suo
+.vs/
+# NuGet local caches
+*.nupkg
+.nuget/
+# Test results
+TestResults/
+# Local env files (connection strings, keys) - never commit these
+.env
+.env.*
+# Note: user secrets already live outside the project (~/.microsoft/usersecrets),
+# so they can't be committed by accident.
+
+# ===== Qt / C++ client =====
+# CMake build folders
+build/
+build-*/
+cmake-build-*/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+# Qt Creator per-user project settings
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+# Compiled files
+*.o
+*.a
+*.dylib
+*.app/
+*.dmg
+# Files Qt's tools generate during the build
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
