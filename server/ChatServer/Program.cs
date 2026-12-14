@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using ChatServer.Models;
 using ChatServer.Services;
 
+// Chat api
+
 
 var builder = WebApplication.CreateBuilder(args);
 
