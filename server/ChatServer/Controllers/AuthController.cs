@@ -85,7 +85,7 @@ namespace ChatServer.Controllers
             return Ok(new
             {
                 token = _token.CreateToken(user),
-                user = new { id = user.ID, username = user.Username, displayName = user.DisplayName },
+                user = UserResponse.From(user),
             });
         }
     }
