@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "/Users/tylerwettach/Desktop/C++/messaging_app/client"
+    "cmake.sourceDirectory": "/Users/tylerwettach/Desktop/C++/messaging_app/client",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/client/build/compile_commands.json"
 }
